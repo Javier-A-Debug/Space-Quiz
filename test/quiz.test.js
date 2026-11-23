@@ -64,9 +64,18 @@ function loadQuiz() {
       return progress;
     },
   };
+  const localStorage = {
+    values: new Map(),
+    getItem(key) {
+      return this.values.get(key) ?? null;
+    },
+    setItem(key, value) {
+      this.values.set(key, value);
+    },
+  };
   const math = Object.create(Math);
   math.random = () => 0;
-  const context = vm.createContext({ document, Math: math });
+  const context = vm.createContext({ document, localStorage, Math: math });
   vm.runInContext(script, context);
   return { context, elements, math, progress };
 }
